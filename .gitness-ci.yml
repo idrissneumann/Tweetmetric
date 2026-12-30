@@ -1,16 +1,6 @@
 stages:
-  - publish
   - deliver
   - deploy
-
-mirror:
-  stage: publish
-  script:
-    - setsid ./ci/mirror.sh
-  only:
-    - /^(main.*)$/
-  tags:
-    - mirror
 
 fetch-loop:
   stage: deliver
@@ -20,7 +10,7 @@ fetch-loop:
     refs:
       - /^(main.*)$/
     changes:
-      - .gitlab-ci.yml
+      - .gitness-ci.yml
       - src/*
       - ci/docker-deliver.sh
       - docker-compose.yml
@@ -36,7 +26,7 @@ viz-server:
     refs:
       - /^(main.*)$/
     changes:
-      - .gitlab-ci.yml
+      - .gitness-ci.yml
       - src/*
       - ci/docker-deliver.sh
       - docker-compose.yml
@@ -52,7 +42,7 @@ deploy:
     refs:
       - /^(main.*)$/
     changes:
-      - .gitlab-ci.yml
+      - .gitness-ci.yml
       - src/*
       - ci/deploy.sh
       - docker-compose.yml
